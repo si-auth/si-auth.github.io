@@ -5,7 +5,7 @@
            <link>https://auth0.com/changelog/rss.xml</link>
            <description>Auth0 Changelog</description>
            <language>en-US</language>
-           <lastBuildDate>Mon, 07 Dec 2026 14:05:14 GMT</lastBuildDate>
+           <lastBuildDate>Tue, 08 Dec 2026 03:55:08 GMT</lastBuildDate>
            <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
            <image>
                <title>Auth0 Changelog</title>
@@ -14,6 +14,37 @@
            </image>
            <atom:link href="https://auth0.com/changelog/rss.xml" rel="self" type="application/rss+xml"/>
            <item>
+                   <title>Auth0 MCP Server is now in Early Access</title>
+                   <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+                   <description>The Auth0 MCP Server is now available in Early Access. Connect AI clients such as Claude, Visual Studio Code and more to your Auth0 tenant and manage it in natural language, with access set by your team owners rather than by the individual developer.
+
+**Key highlights**
+
+- **Hosted MCP server.** Auth0 runs the server. There is nothing to install and no Management API credentials to store on a developer machine.
+- **Sign in with OAuth.** Clients connect using the MCP authorization flow. Agents never receive a token that is valid on your tenant. The MCP server obtains a scoped token on the user&amp;apos;s behalf through Auth0&amp;apos;s On-Behalf-Of token exchange (RFC 8693), limited by the access level and the user&amp;apos;s own role.
+- **Admin-controlled access.** Team owners turn MCP on and choose, per tenant, an access level: Viewer, Editor or Administrator. The level determines which tools a client can run.
+- **Tool catalog expansion.** User and role management tools are added in this release, expanding the catalog to 41 tools.
+- **Client support through CIMD.** The following CIMD clients are supported in this Early Access: Claude, Visual Studio Code, GitHub Copilot, Lovable and Open Code. MCPJam, an open-source developer tool for building MCP, is also supported.
+
+**Availability**
+
+- Early Access available to all Public Cloud customers.
+- Choose the server URL that fits how you work:
+  - Central URL: [https://mcp.auth0.com/mcp/management](https://mcp.auth0.com/mcp/management). Use it if you work across several tenants. You pick the tenant when you sign in.
+  - Tenant-specific URL: https://{YOUR_AUTH0_DOMAIN}.auth0.com/mcp/management. Use it for tenants you always want connected to your IDE, or when data residency matters. Requests go to your tenant&amp;apos;s region, and the tenant picker at sign-in is skipped.
+- MCP access requires an Auth0 Teams account and permission to manage the tenant.
+
+**Limitations**
+
+- During Early Access, Administrator-level actions run only on tenants tagged as Development. On Staging, Production and untagged tenants, the Viewer and Editor access levels work as normal, and Administrator-level actions are blocked.
+
+**Learn more**
+
+- [Documentation](https://auth0.com/docs/get-started/auth0-mcp-server)
+- [Connect your client](https://auth0.com/docs/get-started/auth0-mcp-server/configure-auth0-mcp)
+- [Access tiers and scopes](https://auth0.com/docs/get-started/auth0-mcp-server/auth0-mcp-permissions-and-scopes#auth0-mcp-server-access-tiers)</description>
+                   <guid>https://auth0.com/changelog#2eusOuqgopCG9LiEX5jLw4</guid>
+               </item><item>
                    <title>Auth0 Teams Self-Service SSO is now in Early Access!</title>
                    <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
                    <description>We&amp;apos;re excited to announce that you can now set up Self-Service Single Sign-On (SSO) for Auth0 directly from the Teams dashboard. Your team signs in through your organization&amp;apos;s identity provider, so your own authentication policies apply when your team signs in to Auth0. You also manage access in one place, and your team doesn&amp;apos;t need separate Auth0 credentials. 
@@ -84,6 +115,20 @@ Cross-App Access Requesting App is in Early Access. By using this feature, you a
 </description>
                    <guid>https://auth0.com/changelog#F3uhJgNKQwtm2LJETMkcM</guid>
                </item><item>
+                   <title>Pushed Authorization Requests (PAR) and JWT-Secured Encryption (JWE) for Okta and Enterprise OIDC Connections (BETA)</title>
+                   <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+                   <description>Enterprise OIDC and Okta connections now support Pushed Authorization Requests (PAR) and encrypted ID tokens (JWE). Together, they help meet the security profile that some government and open-banking identity providers require.
+
+**What&amp;apos;s new**
+- **PAR:** Auth0 sends its authorization request to upstream identity provider over a server-to-server connection, and gets back a reference. The request details never appear in the browser address bar. 
+- **JWE:** the upstream identity provider can encrypt the ID token, so only Auth0 can read its claims. Auth0 decrypts the token, validates its signature and claims, and maps them to a user. 
+
+**Who can use it**
+- Enterprise customers can request it for their non-production tenants through their Auth0 account team.
+
+By using PAR/JWE, you agree to the applicable Free Trial terms in Okta&amp;apos;s Master Subscription Agreement and Okta&amp;apos;s Privacy Policy during use of the beta feature. The Free Trial terms can be found within the Master Subscription Agreement at https://www.okta.com/agreements. </description>
+                   <guid>https://auth0.com/changelog#2GV1CS4tk0oooesEB3FJfW</guid>
+               </item><item>
                    <title>Auth0 Security Agent is now in Early Access</title>
                    <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
                    <description>The Auth0 Security Agent is now in Early Access. Early Access adds detection and response for credential stuffing attacks. The agent computes traffic baselines specific to your tenant and sends an anomaly alert to your security team in Slack when failed logins deviate from that normal for a sustained period, prompting you to investigate. This includes attacks that stay under rate limits. From there, the agent triages the attack, recommends Attack Protection and Tenant ACL changes based on your configuration, and lets an Auth0 tenant administrator review each one and apply it after authenticating. You can re-run triage afterward to check the attack status.
@@ -98,20 +143,6 @@ Learn More:
 [Documentation](https://auth0.com/docs/secure/security-agent &amp;quot;Auth0 Security Agent - Auth0 Docs&amp;quot;)
 [Blog Post](https://auth0.com/blog/auth0-security-agent-early-access/ &amp;quot;Protecting Your Brand Starts with Auth0 Security Agent&amp;quot;)</description>
                    <guid>https://auth0.com/changelog#2LRdGI9GscNz60OMPImFSj</guid>
-               </item><item>
-                   <title>Pushed Authorization Requests (PAR) and JWT-Secured Encryption (JWE) for Okta and Enterprise OIDC Connections (BETA)</title>
-                   <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-                   <description>Enterprise OIDC and Okta connections now support Pushed Authorization Requests (PAR) and encrypted ID tokens (JWE). Together, they help meet the security profile that some government and open-banking identity providers require.
-
-**What&amp;apos;s new**
-- **PAR:** Auth0 sends its authorization request to upstream identity provider over a server-to-server connection, and gets back a reference. The request details never appear in the browser address bar. 
-- **JWE:** the upstream identity provider can encrypt the ID token, so only Auth0 can read its claims. Auth0 decrypts the token, validates its signature and claims, and maps them to a user. 
-
-**Who can use it**
-- Enterprise customers can request it for their non-production tenants through their Auth0 account team.
-
-By using PAR/JWE, you agree to the applicable Free Trial terms in Okta&amp;apos;s Master Subscription Agreement and Okta&amp;apos;s Privacy Policy during use of the beta feature. The Free Trial terms can be found within the Master Subscription Agreement at https://www.okta.com/agreements. </description>
-                   <guid>https://auth0.com/changelog#2GV1CS4tk0oooesEB3FJfW</guid>
                </item><item>
                    <title>OpenID Connect for Third-Party Apps is now Generally Available</title>
                    <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
