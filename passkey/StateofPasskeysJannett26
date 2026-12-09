@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>論文解説: The State of Passkeys (USENIX Security '26)</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f172a;
+      --link: #2563eb;
+      --crit-bg: #fef2f2;
+      --crit-text: #991b1b;
+      --crit-border: #fecaca;
+      --high-bg: #fff7ed;
+      --high-text: #9a3412;
+      --high-border: #fed7aa;
+      --med-bg: #fefce8;
+      --med-text: #854d0e;
+      --med-border: #fef08a;
+      --none-bg: #f1f5f9;
+      --none-text: #475569;
+      --none-border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      line-height: 1.75;
+      font-size: 15.5px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    header {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 24px;
+      margin-bottom: 36px;
+    }
+
+    .meta-tag {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.35;
+      margin: 0 0 12px;
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    nav.toc {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px 24px;
+      margin-bottom: 40px;
+    }
+
+    nav.toc strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: var(--accent);
+    }
+
+    nav.toc ol {
+      margin: 0;
+      padding-left: 20px;
+      columns: 2;
+      column-gap: 32px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 640px) {
+      nav.toc ol {
+        columns: 1;
+      }
+    }
+
+    nav.toc a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    nav.toc a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      margin-bottom: 48px;
+    }
+
+    h2 {
+      font-size: 20px;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin: 0 0 20px;
+    }
+
+    h3 {
+      font-size: 16.5px;
+      color: var(--accent);
+      margin: 28px 0 10px;
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 20px 0 24px;
+    }
+
+    .kpi-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+    }
+
+    .kpi-num {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .diagram-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+      margin: 20px 0 24px;
+      overflow-x: auto;
+    }
+
+    .diagram-caption {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .callout {
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--accent);
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14.5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .badge-crit { background: var(--crit-bg); color: var(--crit-text); border: 1px solid var(--crit-border); }
+    .badge-high { background: var(--high-bg); color: var(--high-text); border: 1px solid var(--high-border); }
+    .badge-med  { background: var(--med-bg);  color: var(--med-text);  border: 1px solid var(--med-border); }
+    .badge-none { background: var(--none-bg); color: var(--none-text); border: 1px solid var(--none-border); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 18px;
+    }
+
+    .card h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--accent);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    a {
+      color: var(--link);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="meta-tag">USENIX Security '26 — Distinguished Paper Award Winner</span>
+      <h1>The State of Passkeys: Studying the Adoption and Security of Passkeys on the Web</h1>
+      <p class="subtitle">
+        著者: Louis Jannett, Vladislav Mladenov, Jörg Schwenk (Ruhr University Bochum) / Andreas Mayer, Maximilian Westers (Heilbronn University of Applied Sciences) / Christian Mainka (University of Wuppertal)
+      </p>
+    </header>
+
+    <nav class="toc">
+      <strong>目次</strong>
+      <ol>
+        <li><a href="#sec1">研究の背景と4つのリサーチクエスチョン</a></li>
+        <li><a href="#sec2">パスキーのプロトコル構造（WebAuthnフロー）</a></li>
+        <li><a href="#sec3">PASSKEYS-RADAR：導入状況の大規模調査</a></li>
+        <li><a href="#sec4">実サイト（208件）における実装・運用の実態</a></li>
+        <li><a href="#sec5">PASSKEYS-ATTACKER：半自動セキュリティ検証基盤</a></li>
+        <li><a href="#sec6">103サイトのセキュリティ評価と全15攻撃手法</a></li>
+        <li><a href="#sec7">主要な脆弱性のメカニズム図解</a></li>
+        <li><a href="#sec8">研究の限界・責任ある開示・公開アーティファクト</a></li>
+      </ol>
+    </nav>
+
+    <!-- 1. 概要 -->
+    <section id="sec1">
+      <h2>1. 研究の背景と4つのリサーチクエスチョン</h2>
+      <p>
+        2025年5月に発覚した大規模なパスワード流出（当初1.84億件、のちに160億件規模と判明）をはじめ、パスワードの流出・使い回し・フィッシングは依然として深刻な脅威です。FIDO2（WebAuthn + CTAP）に基づく<strong>パスキー（Passkeys）</strong>は公開鍵暗号を用いてこれらのリスクを同時に解消する技術として普及が進んでいますが、「ウェブサイト側（Relying Party: RP）がWebAuthn仕様の検証要件を正しく実装しているか」を大規模に評価した研究はこれまで存在しませんでした。
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">872 サイト</div>
+          <div class="kpi-label">特定したパスキー対応候補サイト（統合前 8,523件）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">208 サイト</div>
+          <div class="kpi-label">手動でアカウント・パスキー登録し運用実態を分析</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">103 / 103 件</div>
+          <div class="kpi-label">セキュリティ評価で何らかの仕様違反・脆弱性が判明（100%）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">18 件 / 53 件</div>
+          <div class="kpi-label">Critical（緊急）18サイト / High（高）53サイト</div>
+        </div>
+      </div>
+
+      <p>本論文は以下の4つのリサーチクエスチョン（RQ）を設定して調査・検証を行っています。</p>
+      <ul>
+        <li><strong>RQ1（導入状況の把握）:</strong> 既存の情報源はパスキーの普及状況をどの程度正確に反映しているか？（§3 → <code>PASSKEYS-RADAR</code> の構築）</li>
+        <li><strong>RQ2（運用・実装の実態）:</strong> 実際のウェブサイトでパスキーはどのように使われ、管理されているか？（§4 → 208サイトの詳細分析）</li>
+        <li><strong>RQ3（検証ツールの網羅性）:</strong> 既存のパスキー検証フレームワークはどの程度網羅的か？（§5 → <code>PASSKEYS-ATTACKER</code> の開発）</li>
+        <li><strong>RQ4（セキュリティ準拠度）:</strong> どの程度のサイトがWebAuthnのセキュリティ要件を満たしているか？（§6 → 15攻撃手法・28検出手法による103サイトの評価）</li>
+      </ul>
+    </section>
+
+    <!-- 2. プロトコル構造 -->
+    <section id="sec2">
+      <h2>2. パスキーのプロトコル構造（WebAuthnフロー）</h2>
+      <p>
+        FIDO2は、RP（ウェブサイト）とクライアント（ブラウザ）間の通信を定める <strong>WebAuthn</strong> と、クライアントと認証器（スマホ・パスワードマネージャー・セキュリティキー等）間の通信を定める <strong>CTAP</strong> で構成されます。本論文はRP側のWebAuthn実装に焦点を当てています。
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 860 270" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+          <!-- Actors -->
+          <rect x="20" y="15" width="140" height="36" rx="4" fill="#0f172a"/>
+          <text x="90" y="38" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">ユーザー / 認証器</text>
+
+          <rect x="340" y="15" width="160" height="36" rx="4" fill="#334155"/>
+          <text x="420" y="38" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">クライアント (ブラウザ)</text>
+
+          <rect x="670" y="15" width="170" height="36" rx="4" fill="#0f172a"/>
+          <text x="755" y="38" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">RP (フロント + バックエンド)</text>
+
+          <!-- Lifelines -->
+          <line x1="90" y1="51" x2="90" y2="255" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4"/>
+          <line x1="420" y1="51" x2="420" y2="255" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4"/>
+          <line x1="755" y1="51" x2="755" y2="255" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4"/>
+
+          <!-- Step 1 -->
+          <line x1="750" y1="80" x2="430" y2="80" stroke="#1e293b" stroke-width="1.5"/>
+          <polygon points="430,80 438,76 438,84" fill="#1e293b"/>
+          <text x="590" y="73" fill="#1e293b" font-size="12" text-anchor="middle">1. Options発行 (rpId, challenge, [credId])</text>
+
+          <!-- Step 2 -->
+          <line x1="415" y1="118" x2="100" y2="118" stroke="#1e293b" stroke-width="1.5"/>
+          <polygon points="100,118 108,114 108,122" fill="#1e293b"/>
+          <text x="258" y="111" fill="#1e293b" font-size="12" text-anchor="middle">2. clientData生成 (type, challenge, origin) + 署名要求</text>
+
+          <!-- Step 3 -->
+          <rect x="20" y="135" width="150" height="32" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+          <text x="95" y="155" fill="#1e293b" font-size="11.5" text-anchor="middle">3. 本人確認 (UP/UV) と鍵操作</text>
+
+          <!-- Step 4 -->
+          <line x1="100" y1="190" x2="415" y2="190" stroke="#1e293b" stroke-width="1.5"/>
+          <polygon points="415,190 407,186 407,194" fill="#1e293b"/>
+          <text x="258" y="183" fill="#1e293b" font-size="12" text-anchor="middle">4. authData (hash(rpId), flags, sigCnt) + 署名 sig</text>
+
+          <!-- Step 5 -->
+          <line x1="430" y1="215" x2="750" y2="215" stroke="#1e293b" stroke-width="1.5"/>
+          <polygon points="750,215 742,211 742,219" fill="#1e293b"/>
+          <text x="590" y="208" fill="#1e293b" font-size="12" text-anchor="middle">5. clientData + authData + sig を送信</text>
+
+          <!-- Step 6 -->
+          <rect x="655" y="226" width="190" height="28" rx="4" fill="#fef2f2" stroke="#fca5a5"/>
+          <text x="750" y="244" fill="#991b1b" font-size="11.5" font-weight="bold" text-anchor="middle">6. バックエンド検証 (§7.1 / §7.2)</text>
+        </svg>
+        <div class="diagram-caption">図1: WebAuthnの登録・認証における基本メッセージフローとRPバックエンドの検証ポイント</div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h4>登録フェーズ（Registration: <code>create</code>）</h4>
+          <p>
+            認証器が新しい鍵ペア（<code>credId</code>, <code>credPubKey</code>, <code>credPrivKey</code>）を生成し、<code>authData</code>（SHA256ハッシュ化された <code>rpId</code>、UP/UVやバックアップ状態のフラグ、署名カウンター <code>sigCnt=0</code>、公開鍵など）を構築します。RPバックエンドはこれらを検証したうえで、公開鍵とユーザーID（<code>userId</code>）を紐付けて保存します。
+          </p>
+        </div>
+        <div class="card">
+          <h4>認証フェーズ（Authentication: <code>get</code>）</h4>
+          <p>
+            ユーザー名入力なしで認証器側がアカウントを提示する <strong>Discoverableモード</strong>（およびページ読込時に自動起動する <strong>Conditionalモード</strong>）と、先にユーザー名を入力してRPが <code>allowCredentials</code> で <code>credId</code> を指定する <strong>Non-Discoverableモード</strong> があります。最後にRPが保存済みの公開鍵で署名を検証します。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PASSKEYS-RADAR -->
+    <section id="sec3">
+      <h2>3. PASSKEYS-RADAR：導入状況の大規模調査</h2>
+      <p>
+        著者らはパスキー対応サイトを継続的に自動収集するシステム <strong>PASSKEYS-RADAR</strong> を構築しました。以下の3つの手法を組み合わせ、ドメイン正規化や <em>Tracker Radar Entity Map</em> を用いた同一組織の統合（例: <code>gmail.com</code> と <code>google.com</code> の統合）を行っています。
+      </p>
+      <ul>
+        <li><strong>Tranco 1M のAPI監視（先行研究の拡張）:</strong> トップ100万サイトのログインページをクロールし、WebAuthn API呼び出しを検知。</li>
+        <li><strong>CrUX 18M の Well-Known ドキュメント月次スキャン:</strong> 1,800万サイトを対象に、関連オリジン共有用の <code>/.well-known/webauthn</code> およびエンドポイント告知用の <code>/.well-known/passkey-endpoints</code> の有無を調査。</li>
+        <li><strong>12のコミュニティディレクトリの週次収集＋アーカイブ解析:</strong> 1Password（<code>passkeys.directory</code>）やFIDO Alliance等の公開リストと、Wayback Machineによる2021年5月以降の履歴を統合。</li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 860 115" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+          <rect x="10" y="20" width="155" height="70" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+          <text x="87" y="47" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">8,523 サイト</text>
+          <text x="87" y="68" font-size="11.5" fill="#475569" text-anchor="middle">全情報源の単純合算</text>
+
+          <text x="182" y="60" font-size="18" fill="#64748b">→</text>
+
+          <rect x="205" y="20" width="155" height="70" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+          <text x="282" y="47" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">872 サイト</text>
+          <text x="282" y="68" font-size="11.5" fill="#475569" text-anchor="middle">重複・組織統合後</text>
+
+          <text x="377" y="60" font-size="18" fill="#64748b">→</text>
+
+          <rect x="400" y="20" width="205" height="70" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+          <text x="502" y="47" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">208 サイト（実態分析）</text>
+          <text x="502" y="68" font-size="11.5" fill="#475569" text-anchor="middle">確認済386件から共通SDK除外</text>
+
+          <text x="622" y="60" font-size="18" fill="#64748b">→</text>
+
+          <rect x="645" y="20" width="205" height="70" rx="5" fill="#0f172a"/>
+          <text x="747" y="47" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">103 サイト（脆弱性検証）</text>
+          <text x="747" y="68" font-size="11.5" fill="#cbd5e1" text-anchor="middle">2FA専用・削除不可等105件を除外</text>
+        </svg>
+        <div class="diagram-caption">図2: データセットの絞り込みプロセス（2025年4月22日スナップショット基準）</div>
+      </div>
+
+      <p>
+        この統合スキャンにより、コミュニティディレクトリのみを合算した場合と比べて<strong>約125%多くのパスキー対応サイト</strong>を発見しました。また、<code>/.well-known/webauthn</code> の導入サイトが直近6ヶ月で27件から177件（+650%）へ急増していることも確認されています。
+      </p>
+    </section>
+
+    <!-- 4. 208サイトの実態 -->
+    <section id="sec4">
+      <h2>4. 実サイト（208件）における実装・運用の実態</h2>
+      <p>
+        872サイトを手動確認し、誤検知（152件）やアカウント作成不可（334件）を除いた386サイトでパスキー対応を確認しました。さらに同一のサードパーティ認証プロバイダ（共通SDK）を使う重複を除いた<strong>208の独立したパスキー実装</strong>について、運用・設定上の問題点を調査しています。
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">調査項目</th>
+              <th>観測された実態（208サイト中）</th>
+              <th style="width: 32%;">セキュリティ・運用上の懸念</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>登録時の追加本人確認</strong></td>
+              <td>パスワード再入力（37）、メール（25）、SMS（6）等の確認を求めたのは<strong>71サイト（34%）のみ</strong>。残り66%は即時登録可能。</td>
+              <td>CSRF等で被害者のアカウントに攻撃者のパスキーを無断追加させる攻撃のリスクが高まる。</td>
+            </tr>
+            <tr>
+              <td><strong>パスキーの削除・複数登録</strong></td>
+              <td>削除不可のサイトが複数存在（初回登録後の削除不可7件、アカウント作成時固定6件、削除ボタンなし5件、紛失した同じパスキーでの認証を要求3件）。<strong>25サイトは1つしか登録不可</strong>。削除同期API（Signal API）実装はわずか7サイト。</td>
+              <td>端末紛失・盗難時に無効化できない、バックアップ用パスキーを登録できない、認証器側に「死んだパスキー」が残り続ける。</td>
+            </tr>
+            <tr>
+              <td><strong>認証モードと2FA利用</strong></td>
+              <td>61サイトはパスキーを「パスワード後の第2要素（2FA）」としてのみ利用。パスワードレス認証ではDiscoverableモードが主流。</td>
+              <td>2FA専用の場合、パスワード自体のフィッシングや管理負担が残存する。</td>
+            </tr>
+            <tr>
+              <td><strong>暗号アルゴリズム設定</strong></td>
+              <td><strong>ほぼ全サイト（207/208件）が非推奨アルゴリズムを要求</strong>し、推奨アルゴリズム（RSASSA-PSS等）の使用は90サイトのみ。SHA-1ベースの要求（5件）や、公開鍵暗号と互換性のない共通鍵HMACの要求（8件）も存在。</td>
+              <td>IANA COSEレジストリの推奨設定と実態が大きく乖離している。</td>
+            </tr>
+            <tr>
+              <td><strong>スコープ（RP ID）の拡大</strong></td>
+              <td><code>www</code> や <code>login</code> 等のサブドメインで作られたパスキーを、親ドメイン（例: <code>rp.com</code>）へ明示的に拡大しているサイトが<strong>80サイト（38%）</strong>。</td>
+              <td>無関係なサブドメインが乗っ取られた際（Subdomain Takeover）、パスキーが悪用されるリスクが生じる。</td>
+            </tr>
+            <tr>
+              <td><strong>本人確認（UV）の無効化</strong></td>
+              <td>UV（生体認証・PIN）を要求したのは82サイト。<strong>17サイトはパスワードレス認証でありながらUVを明示的に無効化</strong>。</td>
+              <td>認証器（スマホやキー）を紛失・盗難された場合、ロック解除なしで即ログインされる。</td>
+            </tr>
+            <tr>
+              <td><strong>User IDへの個人情報格納</strong></td>
+              <td>仕様で禁止されているにもかかわらず、<strong>8サイト</strong>がメールアドレスやユーザー名を直接 <code>userId</code> に埋め込み。</td>
+              <td>認証器はUVなしで <code>userId</code> を表示できるため、個人情報の漏洩につながる。</td>
+            </tr>
+            <tr>
+              <td><strong>Key Attestation</strong></td>
+              <td>要求は66サイト、明示的無効化は85サイトだが、Attestationなしを拒否したサイトは<strong>0件</strong>（ハードウェアキー強制は5サイトのみ）。</td>
+              <td>登録者が秘密鍵を本当に所持しているかの暗号学的証明が事実上使われていない。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. PASSKEYS-ATTACKER -->
+    <section id="sec5">
+      <h2>5. PASSKEYS-ATTACKER：半自動セキュリティ検証基盤</h2>
+      <p>
+        既存のWebAuthn検証ツールはメッセージのデコード表示や一部の固定パラメータ改ざんにとどまり、複数セッションや複数アカウントをまたぐ高度な攻撃を扱えませんでした。著者らが開発した <strong>PASSKEYS-ATTACKER</strong> は以下の3要素で構成され、仕様上の全検証項目をテストできます。
+      </p>
+      <ol>
+        <li><strong>ブラウザ拡張機能:</strong> <code>navigator.credentials.create</code> / <code>get</code> をフックして通信を横取りし、オリジン等のコンテキスト情報を付与して仮想環境へ転送します。「被害者モード」と「攻撃者モード」の切り替えに対応します。</li>
+        <li><strong>仮想クライアント＆仮想認証器:</strong> WebAuthnメッセージのデコード・改ざん（攻撃適用）・再エンコードを実行し、鍵とユーザー情報をコンテキストに応じて管理します。</li>
+        <li><strong>共有データベース:</strong> 被害者と攻撃者の2つの独立したブラウザプロファイル間でチャレンジや鍵ID（<code>credId</code>）、公開鍵をリアルタイムに共有し、<strong>リプレイ攻撃・鍵スワップ・ユーザースワップ・セッションスワップ</strong>を自動化します。</li>
+      </ol>
+      <div class="callout">
+        <strong>なぜ「完全自動」ではなく「半自動」なのか？</strong><br>
+        著者らはPlaywrightとLLMエージェント（Browser Use）を用いた完全自動化も試行しましたが、カスタムUI、CAPTCHA、SMS/メールによる2FA、レート制限などに阻まれ、5サイト中1サイトしか成功しませんでした。また倫理的配慮（CAPTCHA自動突破の回避・負荷抑制）から、自分たちで作成した2つのテストアカウント（被害者役・攻撃者役）で手動ログイン・登録操作を行い、WebAuthn API呼び出し後の改ざん・検証をツールで自動実行する半自動アプローチを採用しています。
+      </div>
+    </section>
+
+    <!-- 6. 15の攻撃手法一覧 -->
+    <section id="sec6">
+      <h2>6. 103サイトのセキュリティ評価と全15攻撃手法</h2>
+      <p>
+        著者らはW3C WebAuthn標準仕様書（§7.1 登録検証、§7.2 認証検証、§13.4 セキュリティ要件、§14.6 プライバシー要件）を精査し、RPが防御すべき<strong>15種類の攻撃手法（Attack Types: AT）</strong>と<strong>28の検出手法（Detection Methods: DM）</strong>を体系的に抽出しました（うち10種類のATは先行研究で未評価）。深刻度は既存CVEおよび類似脆弱性に基づくCVSSスコアとCWEで分類されています。
+      </p>
+      <p>
+        208サイトのうち、2FA専用やパスキー削除不可、厳格なSMS制限などで繰り返し検証ができない105サイトを除いた<strong>103サイト</strong>を評価した結果、<strong>全テストを通過したサイトは0件</strong>でした。興味深いことに、Tranco上位1,000位以内の大規模サイトの方が、セキュアなサードパーティ製ライブラリに頼る小規模サイトよりも検証漏れが多い傾向（Figure 8b）が確認されています。
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 18%;">攻撃手法 (AT)</th>
+              <th style="width: 13%;">深刻度 / CVSS</th>
+              <th style="width: 12%;">該当数 (/103)<br><small>登=登録 / 認=認証</small></th>
+              <th style="width: 28%;">検証・検出手法 (DM) と前提条件</th>
+              <th style="width: 29%;">主な影響・リスク</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Signature</strong><br><small>CWE-347</small></td>
+              <td><span class="badge badge-crit">Critical 9.8</span></td>
+              <td><strong>5 サイト</strong><br><small>認: 5</small></td>
+              <td>暗号署名の最後の1ビットを反転して送信（Bit Flip）。特別な前提条件なし。</td>
+              <td>サーバーが署名検証を完全にスキップしており、そのまま被害者アカウントにログイン可能。</td>
+            </tr>
+            <tr>
+              <td><strong>2. Credential Overwrite</strong><br><small>CWE-639</small></td>
+              <td><span class="badge badge-crit">Critical 9.1</span></td>
+              <td><strong>14 サイト</strong><br><small>登: 14<br>(ID+鍵:13 / IDのみ:12 / 鍵のみ:2)</small></td>
+              <td>被害者の <code>credId</code>（非認証で取得可能）や漏洩公開鍵を使い、攻撃者が重複登録を実行。</td>
+              <td>
+                DBの実装により4パターンに分岐：<br>
+                ・<strong>DB上書き (5件):</strong> 乗っ取り / ロックアウト<br>
+                ・<strong>DB追記 (3件):</strong> 認証エラーでロックアウト<br>
+                ・<strong>DB削除 (3件):</strong> 被害者のパスキー強制削除<br>
+                ・<strong>セッションスワップ (3件実証):</strong> 被害者を攻撃者アカウントへ誤ログインさせる
+              </td>
+            </tr>
+            <tr>
+              <td><strong>3. Related Origins</strong><br><small>CWE-610</small></td>
+              <td><span class="badge badge-high">High 8.8</span></td>
+              <td><strong>1 サイト</strong><br><small>※ROR導入177ドメイン中</small></td>
+              <td><code>/.well-known/webauthn</code> 内の2,177オリジンを調査し、期限切れ放置ドメイン（Dangling Domain）を確認。</td>
+              <td>年額10ユーロで第三者が取得可能なドメインを1件発見。取得すると関連<strong>72オリジン</strong>でアカウント乗っ取りが可能。</td>
+            </tr>
+            <tr>
+              <td><strong>4. Challenge</strong><br><small>CWE-384</small></td>
+              <td><span class="badge badge-high">High 8.2</span></td>
+              <td><strong>22 サイト</strong><br><small>改ざん 1/1<br>再利用 5/8<br>別セッション 9/14</small></td>
+              <td>チャレンジの1ビット反転、使用済み値の再利用、別セッションのチャレンジ流用（XSS/CSRF等が前提）。</td>
+              <td>署名済みアサーションの使い回し（リプレイ攻撃）や、被害者を攻撃者アカウントへログインさせるセッション固定攻撃が可能。</td>
+            </tr>
+            <tr>
+              <td><strong>5. Origin</strong><br><small>CWE-346</small></td>
+              <td><span class="badge badge-high">High 8.1</span></td>
+              <td><strong>40 サイト</strong><br><small>別サイト 5/7<br>サブ 23/23<br>親ドメイン 23/31</small></td>
+              <td><code>clientData.origin</code> を別サイト、サブドメイン、親ドメインに書き換えて送信（サブドメイン乗っ取り等が前提）。</td>
+              <td>ブラウザは親ドメインスコープのパスキーへのサブドメインアクセスを許すため、RPが検証しないとフィッシングが再び可能になる。</td>
+            </tr>
+            <tr>
+              <td><strong>6. RP ID</strong><br><small>CWE-346</small></td>
+              <td><span class="badge badge-high">High 8.1</span></td>
+              <td><strong>内訳のみ記載</strong><br><small>別サイト 8/7<br>サブ 9/4<br>親ドメイン 3/5</small></td>
+              <td><code>authData</code> 内の <code>hash(rpId)</code> を別サイト・サブドメイン・親ドメインのハッシュ値に書き換え。</td>
+              <td>本来意図していないドメイン向けに発行された認証情報を受け入れてしまう。</td>
+            </tr>
+            <tr>
+              <td><strong>7. User Verified</strong><br><small>CWE-287</small></td>
+              <td><span class="badge badge-med">Medium 6.8</span></td>
+              <td><strong>10 サイト</strong><br><small>登: 6 / 認: 8</small></td>
+              <td>本人確認必須（<code>userVerification</code>）の設定サイトに対し、<code>UV=false</code> で送信（物理アクセスが前提）。</td>
+              <td>盗まれたセキュリティキーや、ポケット内のNFCキーにスマホを近づけるだけで生体認証・PINなしにログイン可能。</td>
+            </tr>
+            <tr>
+              <td><strong>8. Context</strong><br><small>CWE-347</small></td>
+              <td><span class="badge badge-med">Medium 6.4</span></td>
+              <td><strong>12 サイト</strong><br><small>無意味値 5/8<br>反転 4/11</small></td>
+              <td><code>clientData.type</code> を <code>"abc.def"</code> に変更、または <code>create</code> と <code>get</code> を入れ替え。</td>
+              <td>登録時の署名をログイン認証に流用する「署名混同（Signature Confusion）」のリスク。</td>
+            </tr>
+            <tr>
+              <td><strong>9. User Present</strong><br><small>CWE-287</small></td>
+              <td><span class="badge badge-med">Medium 5.9</span></td>
+              <td><strong>27 サイト</strong><br><small>登: 21 / 認: 16</small></td>
+              <td>ユーザーの物理操作を示す <code>UP</code> フラグを <code>false</code> にして送信（端末のマルウェア感染が前提）。</td>
+              <td>マルウェアがユーザーの気づかないうちに認証器を署名オラクルとして悪用し、無断で署名を取得・ログインできる。</td>
+            </tr>
+            <tr>
+              <td><strong>10. Allow Credentials</strong><br><small>CWE-204</small></td>
+              <td><span class="badge badge-med">Medium 5.3</span></td>
+              <td><strong>68 サイト</strong><br><small>認: 68</small></td>
+              <td>未登録ユーザー名でログインを試み、<code>allowCredentials</code> が空になるか（ダミーIDを返さないか）確認。</td>
+              <td>アカウントの存在有無やパスキー利用状況が漏洩（アカウント列挙）。<strong>25サイトはパスワード認証では対策済みなのにパスキーで漏洩</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>11. Framing</strong><br><small>CWE-1021</small></td>
+              <td><span class="badge badge-med">Medium 5.1</span></td>
+              <td><strong>102 サイト</strong><br><small>CO: 99/87<br>別サイト: 93/92 他</small></td>
+              <td><code>crossOrigin=true</code> や別ドメイン等の <code>topOrigin</code> を設定して送信（汎用クリックジャッキング対策なしが前提）。</td>
+              <td>103サイト中102サイトがWebAuthn組み込みのクリックジャッキング検証を未実装。透明iframe等で意図しない登録・認証を誘発。</td>
+            </tr>
+            <tr>
+              <td><strong>12. Signature Counter</strong><br><small>CWE-287</small></td>
+              <td><span class="badge badge-med">Medium 4.8</span></td>
+              <td><strong>57 サイト</strong><br><small>認: 57</small></td>
+              <td>署名カウンター <code>sigCnt</code> を「2」でログインした後に「1」へ減らして再ログイン（クローン認証器が前提）。</td>
+              <td>半数以上のサイトがカウンターの巻き戻りを無視しており、複製（クローン）された認証器の不正利用を検知できない。</td>
+            </tr>
+            <tr>
+              <td><strong>13. Backup State</strong></td>
+              <td><span class="badge badge-none">None 0.0</span></td>
+              <td><strong>65 サイト</strong><br><small>登: 58 / 認: 57</small></td>
+              <td>バックアップ不可（<code>BE=false</code>）かつバックアップ済（<code>BS=true</code>）という矛盾フラグを送信。</td>
+              <td>仕様上あり得ないフラグの組み合わせを検証せず受理（コンプライアンス違反）。</td>
+            </tr>
+            <tr>
+              <td><strong>14. Backup Eligible</strong></td>
+              <td><span class="badge badge-none">None 0.0</span></td>
+              <td><strong>57 サイト</strong><br><small>認: On55 / Off55</small></td>
+              <td>登録時と認証時でバックアップ可否フラグ（<code>BE</code>）を反転させてログイン。</td>
+              <td>登録後に変化してはならない <code>BE</code> フラグの変化を受理（コンプライアンス違反）。</td>
+            </tr>
+            <tr>
+              <td><strong>15. Length of credId</strong></td>
+              <td><span class="badge badge-none">None 0.0</span></td>
+              <td><strong>48 サイト</strong><br><small>登: 48</small></td>
+              <td>仕様上限（1,023バイト以下）を超える1,024バイトの <code>credId</code> を登録。</td>
+              <td>仕様上限を超過した鍵IDを拒否せず保存（コンプライアンス違反）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. 主要な脆弱性の図解 -->
+    <section id="sec7">
+      <h2>7. 主要な脆弱性のメカニズム図解：Credential Overwrite</h2>
+      <p>
+        本論文で新規に体系化された最も深刻な実装不備の一つが <strong>Credential Overwrite（CVSS 9.1 / 14サイト該当）</strong> です。WebAuthnでは「1人のユーザーは複数のパスキー（<code>credId</code>）を持てるが、1つの <code>credId</code> は必ず1人のユーザーだけに属する」という前提があります。しかし、被害者のユーザー名を入力すると非認証状態でも被害者の <code>credId</code> を取得できるサイトが多く、攻撃者がその <code>credId</code> を使って自分のアカウントにパスキー登録を行った際、サーバー側が重複チェック（§7.1.26）を怠ると重大な被害が発生します。
+      </p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 860 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+          <!-- Left Box: Attack Input -->
+          <rect x="15" y="75" width="240" height="100" rx="6" fill="#0f172a"/>
+          <text x="135" y="103" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">攻撃者のパスキー登録リクエスト</text>
+          <text x="135" y="128" fill="#cbd5e1" font-size="12" text-anchor="middle">被害者の鍵ID (credId_victim)</text>
+          <text x="135" y="148" fill="#cbd5e1" font-size="12" text-anchor="middle">＋ 攻撃者（または被害者）の公開鍵</text>
+
+          <!-- Arrow to Middle -->
+          <line x1="255" y1="125" x2="315" y2="125" stroke="#475569" stroke-width="2"/>
+          <polygon points="315,125 307,120 307,130" fill="#475569"/>
+
+          <!-- Middle Box: Missing Check -->
+          <rect x="315" y="85" width="185" height="80" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+          <text x="407" y="118" fill="#991b1b" font-size="12.5" font-weight="bold" text-anchor="middle">RPの重複チェック欠如</text>
+          <text x="407" y="140" fill="#7f1d1d" font-size="11.5" text-anchor="middle">credIdが既存か未確認 (§7.1.26)</text>
+
+          <!-- Branches -->
+          <line x1="500" y1="105" x2="560" y2="35" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="500" y1="118" x2="560" y2="95" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="500" y1="132" x2="560" y2="155" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="500" y1="145" x2="560" y2="215" stroke="#64748b" stroke-width="1.5"/>
+
+          <!-- Outcome 1 -->
+          <rect x="560" y="10" width="285" height="46" rx="4" fill="#ffffff" stroke="#fca5a5"/>
+          <text x="572" y="30" fill="#991b1b" font-size="12.5" font-weight="bold">① DB上書き (Update: 5サイト)</text>
+          <text x="572" y="47" fill="#334155" font-size="11.5">公開鍵が攻撃者の鍵に置換 → アカウント乗っ取り / ロックアウト</text>
+
+          <!-- Outcome 2 -->
+          <rect x="560" y="70" width="285" height="46" rx="4" fill="#ffffff" stroke="#fdba74"/>
+          <text x="572" y="90" fill="#9a3412" font-size="12.5" font-weight="bold">② DB追記 (Append: 3サイト)</text>
+          <text x="572" y="107" fill="#334155" font-size="11.5">同一credIdに複数鍵が存在 → 認証時エラーで被害者ロックアウト</text>
+
+          <!-- Outcome 3 -->
+          <rect x="560" y="130" width="285" height="46" rx="4" fill="#ffffff" stroke="#fdba74"/>
+          <text x="572" y="150" fill="#9a3412" font-size="12.5" font-weight="bold">③ DB削除 (Delete: 3サイト)</text>
+          <text x="572" y="167" fill="#334155" font-size="11.5">重複登録時に既存レコードを削除 → 他人のパスキーを強制削除</text>
+
+          <!-- Outcome 4 -->
+          <rect x="560" y="190" width="285" height="46" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="572" y="210" fill="#0f172a" font-size="12.5" font-weight="bold">④ セッションスワップ (3サイトで実証)</text>
+          <text x="572" y="227" fill="#334155" font-size="11.5">被害者のID+公開鍵を登録 → 被害者ログイン時に攻撃者アカウントへ</text>
+        </svg>
+        <div class="diagram-caption">図3: Credential Overwrite（鍵ID重複チェック不備）による4つの被害分岐</div>
+      </div>
+    </section>
+
+    <!-- 8. 限界・倫理・公開資料 -->
+    <section id="sec8">
+      <h2>8. 研究の限界・責任ある開示・公開アーティファクト</h2>
+      <div class="two-col">
+        <div class="card">
+          <h4>研究の限界（Limitations）</h4>
+          <ul>
+            <li><strong>導入率の過大評価リスク:</strong> コミュニティディレクトリにTOTP専用・U2F専用サイトが誤登録されているケースや、同一認証基盤の完全な重複排除が困難なケース（例: <code>minecraft.com</code> と <code>microsoft.com</code>）が含まれます。</li>
+            <li><strong>データセットの偏り:</strong> オンラインバンキング等のアカウント作成が困難な業種が含まれず、一般消費者向けサイトに偏っています。またセキュリティ評価対象の103サイトは「追加認証なしで繰り返しパスキー登録できるサイト」に絞られているため、全体より防御が弱いサイトが集まっている可能性があります。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>責任ある脆弱性開示（Responsible Disclosure）</h4>
+          <ul>
+            <li>CriticalおよびHighの脆弱性が確認された<strong>61サイト</strong>すべてに報告を実施（公開まで最低6ヶ月の猶予を確保）。</li>
+            <li>2025年12月時点で<strong>12サイトが修正を完了</strong>（うち6サイトからバグバウンティ授与）、1サイトは報告前に修正済み。</li>
+            <li>残りは無応答（15件）、初回応答後の連絡途絶（8件）、前提条件未達によるサイト固有PoCの要求（16件）、スコープ外判定（6件）、HackerOneのレピュテーション制限による報告不可（3件）となっています。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>オープンサイエンスと公開リソース</h3>
+      <p>
+        著者らは本研究のすべてのツール・データセットに加え、実サイトを攻撃せずに全15種類の脆弱性を安全に再現・学習できる実験用プラットフォームを公開しており、USENIXのアーティファクト評価バッジ（Available / Functional / Reproduced）をすべて取得しています。
+      </p>
+      <ul>
+        <li>プロジェクトポータル: <code>https://passkeys.tools</code></li>
+        <li>導入状況ダッシュボード（PASSKEYS-RADAR）: <code>https://radar.passkeys.tools</code></li>
+        <li>検証ツール（PASSKEYS-ATTACKER）: <code>https://attacker.passkeys.tools</code></li>
+        <li>脆弱性体験・学習環境: <code>https://learning.passkeys.tools</code></li>
+        <li>ソースコード・データ一式（GitHub）: <code>https://github.com/RUB-NDS/state-of-passkeys-artifacts</code></li>
+      </ul>
+    </section>
+
+    <footer>
+      本ドキュメントは USENIX Security '26 採択論文 <em>"The State of Passkeys: Studying the Adoption and Security of Passkeys on the Web"</em>（Louis Jannett et al.）および同発表スライド・Artifact Appendixの内容に基づき整理した要約資料です。
+    </footer>
+  </div>
+</body>
+</html>
