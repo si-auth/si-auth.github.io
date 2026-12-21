@@ -5,7 +5,7 @@
            <link>https://auth0.com/changelog/rss.xml</link>
            <description>Auth0 Changelog</description>
            <language>en-US</language>
-           <lastBuildDate>Mon, 21 Dec 2026 11:58:00 GMT</lastBuildDate>
+           <lastBuildDate>Mon, 21 Dec 2026 21:00:18 GMT</lastBuildDate>
            <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
            <image>
                <title>Auth0 Changelog</title>
@@ -14,6 +14,17 @@
            </image>
            <atom:link href="https://auth0.com/changelog/rss.xml" rel="self" type="application/rss+xml"/>
            <item>
+                   <title>Universal Login Text Customization Dashboard UX</title>
+                   <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+                   <description>![Universal Login Text Customization](//images.ctfassets.net/kbkgmx9upatd/2KMfxQ5Mvn5twy9UrlLj6q/b56cec6391fae39d003ed800cfe4f112/CleanShot_2026-12-21_at_19.08.47_2x.png)
+
+The Text Customization page in the Auth0 Dashboard has improved UX to customize text content and localization for Universal Login pages.
+
+You can now search languages, filter them by __All__, __Enabled__, or __right-to-left (RTL)__, and turn a language on or off directly. You can also set the default language from the same panel. Changes save to your tenant settings automatically, so you no longer need to switch between Text Customization and Tenant Settings. The view also has improvements for viewing and editing all the Universal Login pages.
+
+Learn more in [Customize Universal Login text elements](https://auth0.com/docs/customize/login-pages/universal-login/customize-text-elements).</description>
+                   <guid>https://auth0.com/changelog#2XgzKzcLxW4z2CqKl0wFOP</guid>
+               </item><item>
                    <title>Workload Federation now available in Early Access</title>
                    <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
                    <description>
@@ -216,6 +227,17 @@ __Learn more__
 *Metric Streams is in Early Access. By using this feature, you agree to the applicable Free Trial terms in Okta&amp;apos;s Master Subscription Agreement and Privacy Policy (https://www.okta.com/legal/).*</description>
                    <guid>https://auth0.com/changelog#5EevouzhpiWy1XwFm3Iwmp</guid>
                </item><item>
+                   <title>Static Keys for AD/LDAP Connectors</title>
+                   <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+                   <description>The Auth0 AD/LDAP connector integration is switching the signing key used to verify communications from the Auth0 service to the connector.
+
+Until now, the AD/LDAP connector relied on the same key that an Auth0 tenant uses by default when interacting with external identity providers via the SAML protocol (for example, SAML enterprise connections). That key source does not support rotation.
+
+With this change, the AD/LDAP connector will use the [tenant&amp;apos;s application signing key](https://auth0.com/docs/get-started/tenant-settings/signing-keys), which supports rotation and can be managed through the Auth0 Dashboard and the Management API.
+
+Update existing AD/LDAP connections to use the latest connector version. Additional information and timelines for enforcing this change across tenants are available in the respective dashboard and [support center notification](https://support.auth0.com/notifications/6b121738b54e7aa724a0e25f).</description>
+                   <guid>https://auth0.com/changelog#3kMUVrwG0HwF2K13WQMesb</guid>
+               </item><item>
                    <title>Outdated Cryptography in Integrations with Upstream Authentication Systems</title>
                    <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
                    <description>As part of underlying operating system and library updates, Auth0 is introducing changes to the supported cryptographic functions available for authentication-related functionality. These updates remove outdated algorithms and other superseded cryptographic primitives.
@@ -284,17 +306,6 @@ To learn more, review the [Self-Service Enterprise Configuration](https://auth0.
 
 This update is available to all customers in public cloud, and will be gradually rolling out to private cloud environments.</description>
                    <guid>https://auth0.com/changelog#1Zxditq5Ob3HSK3CPSkg7n</guid>
-               </item><item>
-                   <title>Static Keys for AD/LDAP Connectors</title>
-                   <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-                   <description>The Auth0 AD/LDAP connector integration is switching the signing key used to verify communications from the Auth0 service to the connector.
-
-Until now, the AD/LDAP connector relied on the same key that an Auth0 tenant uses by default when interacting with external identity providers via the SAML protocol (for example, SAML enterprise connections). That key source does not support rotation.
-
-With this change, the AD/LDAP connector will use the [tenant&amp;apos;s application signing key](https://auth0.com/docs/get-started/tenant-settings/signing-keys), which supports rotation and can be managed through the Auth0 Dashboard and the Management API.
-
-Update existing AD/LDAP connections to use the latest connector version. Additional information and timelines for enforcing this change across tenants are available in the respective dashboard and [support center notification](https://support.auth0.com/notifications/6b121738b54e7aa724a0e25f).</description>
-                   <guid>https://auth0.com/changelog#3kMUVrwG0HwF2K13WQMesb</guid>
                </item><item>
                    <title>My Organization API and Embeddable UI Components: Early Access Enhancements for Organization Details and Identity Provider Management!</title>
                    <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
@@ -428,20 +439,6 @@ Cross-App Access Requesting App is in Early Access. By using this feature, you a
 </description>
                    <guid>https://auth0.com/changelog#F3uhJgNKQwtm2LJETMkcM</guid>
                </item><item>
-                   <title>Pushed Authorization Requests (PAR) and JWT-Secured Encryption (JWE) for Okta and Enterprise OIDC Connections (BETA)</title>
-                   <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-                   <description>Enterprise OIDC and Okta connections now support Pushed Authorization Requests (PAR) and encrypted ID tokens (JWE). Together, they help meet the security profile that some government and open-banking identity providers require.
-
-**What&amp;apos;s new**
-- **PAR:** Auth0 sends its authorization request to upstream identity provider over a server-to-server connection, and gets back a reference. The request details never appear in the browser address bar. 
-- **JWE:** the upstream identity provider can encrypt the ID token, so only Auth0 can read its claims. Auth0 decrypts the token, validates its signature and claims, and maps them to a user. 
-
-**Who can use it**
-- Enterprise customers can request it for their non-production tenants through their Auth0 account team.
-
-By using PAR/JWE, you agree to the applicable Free Trial terms in Okta&amp;apos;s Master Subscription Agreement and Okta&amp;apos;s Privacy Policy during use of the beta feature. The Free Trial terms can be found within the Master Subscription Agreement at https://www.okta.com/agreements. </description>
-                   <guid>https://auth0.com/changelog#2GV1CS4tk0oooesEB3FJfW</guid>
-               </item><item>
                    <title>Auth0 Security Agent is now in Early Access</title>
                    <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
                    <description>The Auth0 Security Agent is now in Early Access. Early Access adds detection and response for credential stuffing attacks. The agent computes traffic baselines specific to your tenant and sends an anomaly alert to your security team in Slack when failed logins deviate from that normal for a sustained period, prompting you to investigate. This includes attacks that stay under rate limits. From there, the agent triages the attack, recommends Attack Protection and Tenant ACL changes based on your configuration, and lets an Auth0 tenant administrator review each one and apply it after authenticating. You can re-run triage afterward to check the attack status.
@@ -456,6 +453,20 @@ Learn More:
 [Documentation](https://auth0.com/docs/secure/security-agent &amp;quot;Auth0 Security Agent - Auth0 Docs&amp;quot;)
 [Blog Post](https://auth0.com/blog/auth0-security-agent-early-access/ &amp;quot;Protecting Your Brand Starts with Auth0 Security Agent&amp;quot;)</description>
                    <guid>https://auth0.com/changelog#2LRdGI9GscNz60OMPImFSj</guid>
+               </item><item>
+                   <title>Pushed Authorization Requests (PAR) and JWT-Secured Encryption (JWE) for Okta and Enterprise OIDC Connections (BETA)</title>
+                   <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+                   <description>Enterprise OIDC and Okta connections now support Pushed Authorization Requests (PAR) and encrypted ID tokens (JWE). Together, they help meet the security profile that some government and open-banking identity providers require.
+
+**What&amp;apos;s new**
+- **PAR:** Auth0 sends its authorization request to upstream identity provider over a server-to-server connection, and gets back a reference. The request details never appear in the browser address bar. 
+- **JWE:** the upstream identity provider can encrypt the ID token, so only Auth0 can read its claims. Auth0 decrypts the token, validates its signature and claims, and maps them to a user. 
+
+**Who can use it**
+- Enterprise customers can request it for their non-production tenants through their Auth0 account team.
+
+By using PAR/JWE, you agree to the applicable Free Trial terms in Okta&amp;apos;s Master Subscription Agreement and Okta&amp;apos;s Privacy Policy during use of the beta feature. The Free Trial terms can be found within the Master Subscription Agreement at https://www.okta.com/agreements. </description>
+                   <guid>https://auth0.com/changelog#2GV1CS4tk0oooesEB3FJfW</guid>
                </item><item>
                    <title>OpenID Connect for Third-Party Apps is now Generally Available</title>
                    <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
@@ -517,19 +528,6 @@ Extensibility that remains unmigrated and targets the Node.js 18 runtime will ev
 For more information, check our [docs](https://auth0.com/docs/troubleshoot/product-lifecycle/deprecations-and-migrations#node-js-18-extensibility-runtime).</description>
                    <guid>https://auth0.com/changelog#7dspkbC0bodEpnUfHqwNMI</guid>
                </item><item>
-                   <title>Auth for UCP is now in Early Access</title>
-                   <pubDate>Mon, 09 Nov 2026 00:00:00 GMT</pubDate>
-                   <description>We&amp;apos;re excited to announce that Auth for UCP is now available in limited Early Access. Auth0 can now secure Universal Commerce Protocol (UCP) servers and let shoppers link their identity in an AI agent to their account with a business.
-
-UCP is an open standard that lets AI agents discover a business&amp;apos;s catalog and make purchases on a user&amp;apos;s behalf. With Auth for UCP, you can 
-
-- Secure your UCP server with Auth0 so that trusted agents, such as Gemini, can connect to it.
-- Link accounts so a user can connect their identity in Gemini to their account with your business, enabling personalization, loyalty points, and order tracking.
-- Coming next: support for Google streamlined identity linking, which lets users who are signed in to Gemini with the same Google account they used to sign up with your business link their accounts without re-entering their login information.
-
-To learn more, read the [Auth for UCP documentation](https://auth0.com/docs/ai-agents-mcp/auth-for-ucp#auth-for-ucp) and our blog posts [Securing Agentic Commerce with UCP](https://auth0.com/blog/securing-agentic-commerce-using-auth0-universal-commerce-protocol-ucp/) and [Securing the front door of Agentic Commerce](https://auth0.com/blog/securing-the-front-door-of-agentic-commerce/).</description>
-                   <guid>https://auth0.com/changelog#J3XWwHJNfMOMtZdOUv0cO</guid>
-               </item><item>
                    <title>Management API Search for Clients, Client Grants, Resource Servers and Organizations is now in Early Access</title>
                    <pubDate>Mon, 09 Nov 2026 00:00:00 GMT</pubDate>
                    <description>We&amp;apos;re excited to announce that search endpoints for the Management API for Clients, Client Grants, Resource Servers and Organizations are now available in Early Access! Find a specific resource without paging through full lists or filtering client-side.
@@ -565,6 +563,19 @@ This update is available to all customers in public cloud, and will be gradually
 
 For detailed documentation on search capabilities, visit our [Product documentation](https://www.auth0.com/docs/get-started/auth0-overview/dashboard/search-and-filter-auth0-dashboard).</description>
                    <guid>https://auth0.com/changelog#3DylRS38OQfaXgaJUd1bjk</guid>
+               </item><item>
+                   <title>Auth for UCP is now in Early Access</title>
+                   <pubDate>Mon, 09 Nov 2026 00:00:00 GMT</pubDate>
+                   <description>We&amp;apos;re excited to announce that Auth for UCP is now available in limited Early Access. Auth0 can now secure Universal Commerce Protocol (UCP) servers and let shoppers link their identity in an AI agent to their account with a business.
+
+UCP is an open standard that lets AI agents discover a business&amp;apos;s catalog and make purchases on a user&amp;apos;s behalf. With Auth for UCP, you can 
+
+- Secure your UCP server with Auth0 so that trusted agents, such as Gemini, can connect to it.
+- Link accounts so a user can connect their identity in Gemini to their account with your business, enabling personalization, loyalty points, and order tracking.
+- Coming next: support for Google streamlined identity linking, which lets users who are signed in to Gemini with the same Google account they used to sign up with your business link their accounts without re-entering their login information.
+
+To learn more, read the [Auth for UCP documentation](https://auth0.com/docs/ai-agents-mcp/auth-for-ucp#auth-for-ucp) and our blog posts [Securing Agentic Commerce with UCP](https://auth0.com/blog/securing-agentic-commerce-using-auth0-universal-commerce-protocol-ucp/) and [Securing the front door of Agentic Commerce](https://auth0.com/blog/securing-the-front-door-of-agentic-commerce/).</description>
+                   <guid>https://auth0.com/changelog#J3XWwHJNfMOMtZdOUv0cO</guid>
                </item><item>
                    <title>Multi-Factor Authentication: Exponential Backoff for Phone MFA SMS Delivery</title>
                    <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
@@ -858,6 +869,27 @@ This feature allows you to create, manage, and share reusable code across differ
 - [__@auth0/actions__](https://www.npmjs.com/package/@auth0/actions?activeTab=readme)</description>
                    <guid>https://auth0.com/changelog#IEtKos3D7EXQYFieg95jE</guid>
                </item><item>
+                   <title>Custom User ID Assignment with Actions — Early Access</title>
+                   <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
+                   <description>You can now assign a custom `user_id` to new database-connection users at signup by calling the `api.user.setUserId()` method in a `pre-user-registration` Action.
+
+Previously, Auth0 automatically generated user IDs in the standard `auth0|&amp;lt;id&amp;gt;` format for new signups. Customers who needed custom or legacy-compatible IDs had to build self-hosted signup pages or rely on bulk import. Now you can define any custom `user_id` format — UUIDs, domain-specific IDs, or IDs derived from your existing systems — directly in an Action, keeping identity consistent across imported and newly-created users.
+
+```javascript
+exports.onExecutePreUserRegistration = async (event, api) =&amp;gt; {
+  const crypto = require(&amp;apos;crypto&amp;apos;);
+  api.user.setUserId(crypto.randomUUID());
+};
+```
+
+Custom user IDs are supported for Database connections (including custom databases with automatic migration), Universal Login sign-up, the Authentication API signup endpoint, and the Management API Create User endpoint. They are not supported for passwordless, social, or enterprise connections, or for bulk import. The custom ID must be unique within the connection and meet the same validation rules as the Management API `user_id` parameter.
+
+[Read the docs →](https://auth0.com/docs/authenticate/database-connections/custom-user-id)
+
+&amp;gt; **Early Access:** This feature is in Early Access and is subject to change. By using this feature, you agree to the applicable Free Trial terms in Okta&amp;apos;s [Master Subscription Agreement](https://www.okta.com/agreements/).
+</description>
+                   <guid>https://auth0.com/changelog#RGWWqahrwFtycXhPate8b</guid>
+               </item><item>
                    <title>My Organization API and Embeddable UI Components - Member Management in Early Access!</title>
                    <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
                    <description>We are excited to announce the __Early Access (EA)__ release of __Member Management__ for the __My Organization API and Embeddable UI Components__. Building on the Organization Details and Identity Provider Management foundation, this release gives B2B SaaS developers everything they need to let organization administrators manage their own members — sending invitations, assigning roles, and controlling access — without building custom backend infrastructure.
@@ -884,27 +916,6 @@ This feature is available for all tenants. To begin, navigate to the __Applicati
 
 To learn more, read the [My Organization API documentation](https://auth0.com/docs/manage-users/my-organization-api) and if you have any feedback, give us a shout in our [community channel](https://community.auth0.com/)!</description>
                    <guid>https://auth0.com/changelog#QVyBUwb38zOqMQuF5Rohm</guid>
-               </item><item>
-                   <title>Custom User ID Assignment with Actions — Early Access</title>
-                   <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
-                   <description>You can now assign a custom `user_id` to new database-connection users at signup by calling the `api.user.setUserId()` method in a `pre-user-registration` Action.
-
-Previously, Auth0 automatically generated user IDs in the standard `auth0|&amp;lt;id&amp;gt;` format for new signups. Customers who needed custom or legacy-compatible IDs had to build self-hosted signup pages or rely on bulk import. Now you can define any custom `user_id` format — UUIDs, domain-specific IDs, or IDs derived from your existing systems — directly in an Action, keeping identity consistent across imported and newly-created users.
-
-```javascript
-exports.onExecutePreUserRegistration = async (event, api) =&amp;gt; {
-  const crypto = require(&amp;apos;crypto&amp;apos;);
-  api.user.setUserId(crypto.randomUUID());
-};
-```
-
-Custom user IDs are supported for Database connections (including custom databases with automatic migration), Universal Login sign-up, the Authentication API signup endpoint, and the Management API Create User endpoint. They are not supported for passwordless, social, or enterprise connections, or for bulk import. The custom ID must be unique within the connection and meet the same validation rules as the Management API `user_id` parameter.
-
-[Read the docs →](https://auth0.com/docs/authenticate/database-connections/custom-user-id)
-
-&amp;gt; **Early Access:** This feature is in Early Access and is subject to change. By using this feature, you agree to the applicable Free Trial terms in Okta&amp;apos;s [Master Subscription Agreement](https://www.okta.com/agreements/).
-</description>
-                   <guid>https://auth0.com/changelog#RGWWqahrwFtycXhPate8b</guid>
                </item><item>
                    <title>Enterprise Connection Events — Early Access</title>
                    <pubDate>Wed, 16 Sep 2026 00:00:00 GMT</pubDate>
@@ -1265,24 +1276,6 @@ To enable the Agent as Principal Early Access release in your Auth0 tenant once 
 Learn more in the [documentation](https://auth0.com/docs/ai-agents-mcp/agents-as-principal).</description>
                    <guid>https://auth0.com/changelog#7cWok8ec4tujGeC6si1yiN</guid>
                </item><item>
-                   <title>Organization-to-Application Entitlement - Early Access</title>
-                   <pubDate>Wed, 29 Jul 2026 00:00:00 GMT</pubDate>
-                   <description>**Organization-to-App Entitlement** lets you control which applications the members of an organization can access - natively, without custom code.
-
-If you sell multiple products and different customers have purchased different combinations, you can now enforce those boundaries directly in Auth0. When a member of an org tries to log in to an app they&amp;apos;re not entitled to, Auth0 denies access automatically. No Actions. No metadata checks. No custom logic to maintain.
-
-**Opt-in, per org.** Entitlement enforcement is disabled by default - existing orgs and login flows are unaffected until you explicitly enable it. You can roll out to one org at a time, making it safe to adopt incrementally.
-
-**Safe to configure before you go live.** You can set up all your entitlements first, then enable enforcement when you&amp;apos;re ready. There&amp;apos;s no risk of locking members out during configuration.
-
-![org-to-app](//images.ctfassets.net/kbkgmx9upatd/rUfIbrGmUfR5DgFtEtZXB/2bae811541e02ba9905a790e4d1648cf/dbf50f9c-b7c6-474a-98e4-34c90d325c83.png)
-
-To learn more, review [Grant Per-Application Access to an Organization](https://auth0.com/docs/manage-users/organizations/configure-organizations/grant-application-access &amp;quot;Grant Per-Application Access to an Organization&amp;quot;).  
-
-By using Organization-to-Application Entitlement, you agree to the applicable Free Trial terms in Okta’s Master Subscription Agreement and Okta’s Privacy Policy during use of the Early Access feature. The Free Trial terms can be found within the Master Subscription Agreement at [https://www.okta.com/agreements](https://www.okta.com/agreements.).
-</description>
-                   <guid>https://auth0.com/changelog#4y94FiFLqM5Hrwi47LVUc7</guid>
-               </item><item>
                    <title>Organization-Level Roles - Early Access</title>
                    <pubDate>Wed, 29 Jul 2026 00:00:00 GMT</pubDate>
                    <description>You can now create roles scoped to individual organizations — without metadata workarounds or custom Actions logic.
@@ -1317,6 +1310,24 @@ Rolling out progressively to Public Cloud tenants starting this week, with broad
 
 For detailed documentation on search capabilities, visit our [Product documentation](https://www.auth0.com/docs/get-started/auth0-overview/dashboard/search-and-filter-auth0-dashboard).</description>
                    <guid>https://auth0.com/changelog#6qR4dKCHuPJGUEPiIrhM05</guid>
+               </item><item>
+                   <title>Organization-to-Application Entitlement - Early Access</title>
+                   <pubDate>Wed, 29 Jul 2026 00:00:00 GMT</pubDate>
+                   <description>**Organization-to-App Entitlement** lets you control which applications the members of an organization can access - natively, without custom code.
+
+If you sell multiple products and different customers have purchased different combinations, you can now enforce those boundaries directly in Auth0. When a member of an org tries to log in to an app they&amp;apos;re not entitled to, Auth0 denies access automatically. No Actions. No metadata checks. No custom logic to maintain.
+
+**Opt-in, per org.** Entitlement enforcement is disabled by default - existing orgs and login flows are unaffected until you explicitly enable it. You can roll out to one org at a time, making it safe to adopt incrementally.
+
+**Safe to configure before you go live.** You can set up all your entitlements first, then enable enforcement when you&amp;apos;re ready. There&amp;apos;s no risk of locking members out during configuration.
+
+![org-to-app](//images.ctfassets.net/kbkgmx9upatd/rUfIbrGmUfR5DgFtEtZXB/2bae811541e02ba9905a790e4d1648cf/dbf50f9c-b7c6-474a-98e4-34c90d325c83.png)
+
+To learn more, review [Grant Per-Application Access to an Organization](https://auth0.com/docs/manage-users/organizations/configure-organizations/grant-application-access &amp;quot;Grant Per-Application Access to an Organization&amp;quot;).  
+
+By using Organization-to-Application Entitlement, you agree to the applicable Free Trial terms in Okta’s Master Subscription Agreement and Okta’s Privacy Policy during use of the Early Access feature. The Free Trial terms can be found within the Master Subscription Agreement at [https://www.okta.com/agreements](https://www.okta.com/agreements.).
+</description>
+                   <guid>https://auth0.com/changelog#4y94FiFLqM5Hrwi47LVUc7</guid>
                </item><item>
                    <title>Actions Reference Catalog Now Available in Auth0 Docs</title>
                    <pubDate>Wed, 29 Jul 2026 00:00:00 GMT</pubDate>
@@ -1562,22 +1573,6 @@ __Learn more:__
 </description>
                    <guid>https://auth0.com/changelog#3JIQlpZIUJmq1diRBXKZUd</guid>
                </item><item>
-                   <title>M2M Support for Third-Party Applications is now Generally Available</title>
-                   <pubDate>Tue, 02 Jun 2026 00:00:00 GMT</pubDate>
-                   <description>We&amp;apos;re happy to announce that `strict` third-party applications now support machine-to-machine (M2M) access using the `client_credentials` grant type.
-
-As you expose your APIs to AI agents and partner backend services that operate without a user in the loop, you need those integrations to work within the same secure-by-default posture as the rest of your third-party application setup. This release makes that possible.
-
-![M2M-third-party-app](https://cdn.auth0.com/blog/M2M-third-party-app.png)
-
-__What&amp;apos;s included__:
-- `client_credentials` grant type support for `strict` third-party applications, available via the Management API and Dashboard.
-- Organization-scoped M2M access: `strict` third-party applications can request access tokens within the scope of a specific organization, with the same explicit grant requirements that apply to all M2M applications. Learn more about [M2M access for organizations](https://auth0.com/docs/manage-users/organizations/organizations-for-m2m-applications).
-- M2M access is intentionally restricted to applications created manually via the Management API or Dashboard. Applications registered via Dynamic Client Registration are excluded to prevent uncontrolled token issuance by unvetted third parties.
-
-To learn more, visit the [Third-Party Applications documentation](https://auth0.com/docs/get-started/applications/third-party-applications).</description>
-                   <guid>https://auth0.com/changelog#2tvGxAGzcIJemzFFN67Yfc</guid>
-               </item><item>
                    <title>Dashboard Search for Applications Now in Beta</title>
                    <pubDate>Tue, 02 Jun 2026 00:00:00 GMT</pubDate>
                    <description>We&amp;apos;re excited to announce that __Dashboard Search for Applications__ is now available in Public Beta! Find your applications faster without scrolling through paginated lists.
@@ -1620,6 +1615,22 @@ For detailed documentation on search capabilities, visit our [Product documentat
 
 If you&amp;apos;re interested in joining the Dashboard Navigation &amp;amp; IA Refresh beta program, please send a request through the [Auth0 Support Center](https://support.auth0.com) or contact your Technical Account Manager (TAM) or Auth0 Sales Executive to help you out with the process.</description>
                    <guid>https://auth0.com/changelog#1bJBNHLBIg4ZrsCHnxZYWZ</guid>
+               </item><item>
+                   <title>M2M Support for Third-Party Applications is now Generally Available</title>
+                   <pubDate>Tue, 02 Jun 2026 00:00:00 GMT</pubDate>
+                   <description>We&amp;apos;re happy to announce that `strict` third-party applications now support machine-to-machine (M2M) access using the `client_credentials` grant type.
+
+As you expose your APIs to AI agents and partner backend services that operate without a user in the loop, you need those integrations to work within the same secure-by-default posture as the rest of your third-party application setup. This release makes that possible.
+
+![M2M-third-party-app](https://cdn.auth0.com/blog/M2M-third-party-app.png)
+
+__What&amp;apos;s included__:
+- `client_credentials` grant type support for `strict` third-party applications, available via the Management API and Dashboard.
+- Organization-scoped M2M access: `strict` third-party applications can request access tokens within the scope of a specific organization, with the same explicit grant requirements that apply to all M2M applications. Learn more about [M2M access for organizations](https://auth0.com/docs/manage-users/organizations/organizations-for-m2m-applications).
+- M2M access is intentionally restricted to applications created manually via the Management API or Dashboard. Applications registered via Dynamic Client Registration are excluded to prevent uncontrolled token issuance by unvetted third parties.
+
+To learn more, visit the [Third-Party Applications documentation](https://auth0.com/docs/get-started/applications/third-party-applications).</description>
+                   <guid>https://auth0.com/changelog#2tvGxAGzcIJemzFFN67Yfc</guid>
                </item><item>
                    <title>Customize RPID values for Passkeys GA</title>
                    <pubDate>Mon, 01 Jun 2026 00:00:00 GMT</pubDate>
@@ -1693,6 +1704,15 @@ To learn more, visit the [Custom Token Exchange documentation](https://auth0.com
 ![set-Actor-Actions](https://cdn.auth0.com/blog/set-actor-actions-method.png)</description>
                    <guid>https://auth0.com/changelog#43nGPOY7E0sW9L3s2lrzfx</guid>
                </item><item>
+                   <title>General availability of DPoP sender constraining for Enterprise Connections</title>
+                   <pubDate>Tue, 26 May 2026 00:00:00 GMT</pubDate>
+                   <description>Demonstrating Proof of Possession (DPoP) sender constraining for Enterprise Connections is now generally available. Customers can now establish Okta and OIDC Enterprise Connections with DPoP enabled on those connections. This is available on all plans with Enterprise Connections.
+
+DPoP for Enterprise Connections enables Auth0 to generate DPoP proofs when performing token exchange and calling userinfo endpoints on upstream OIDC and/or Okta connections. DPoP is a core building block of FAPI2 and IPSIE (Identity Proofing and Secure Identity Exchange) ecosystems. It provides a lightweight, standards-based way to enforce proof-of-possession (of a private key) without the operational overhead of mTLS token binding.
+
+Please see [product documentation](https://auth0.com/docs/authenticate/enterprise-connections/enable-dpop-enterprise-connections) for further details. </description>
+                   <guid>https://auth0.com/changelog#Bqn7JFXNtNpr5pK4SjNYF</guid>
+               </item><item>
                    <title>Secure Canonical Domains with New Tenant ACL Signals</title>
                    <pubDate>Tue, 26 May 2026 00:00:00 GMT</pubDate>
                    <description>We have enhanced Tenant Access Control Lists (ACLs) to provide granular control over upstream proxy infrastructure and canonical domain routing.
@@ -1726,15 +1746,6 @@ With federated logout:
 
 This feature is available on all plans that include enterprise connections. Read the [documentation](https://auth0.com/docs/authenticate/login/logout/log-users-out-of-idps ) to learn more.</description>
                    <guid>https://auth0.com/changelog#2xFJS2QkpbCMiFX0eEciWG</guid>
-               </item><item>
-                   <title>General availability of DPoP sender constraining for Enterprise Connections</title>
-                   <pubDate>Tue, 26 May 2026 00:00:00 GMT</pubDate>
-                   <description>Demonstrating Proof of Possession (DPoP) sender constraining for Enterprise Connections is now generally available. Customers can now establish Okta and OIDC Enterprise Connections with DPoP enabled on those connections. This is available on all plans with Enterprise Connections.
-
-DPoP for Enterprise Connections enables Auth0 to generate DPoP proofs when performing token exchange and calling userinfo endpoints on upstream OIDC and/or Okta connections. DPoP is a core building block of FAPI2 and IPSIE (Identity Proofing and Secure Identity Exchange) ecosystems. It provides a lightweight, standards-based way to enforce proof-of-possession (of a private key) without the operational overhead of mTLS token binding.
-
-Please see [product documentation](https://auth0.com/docs/authenticate/enterprise-connections/enable-dpop-enterprise-connections) for further details. </description>
-                   <guid>https://auth0.com/changelog#Bqn7JFXNtNpr5pK4SjNYF</guid>
                </item><item>
                    <title>Suspicious IP Throttling for Custom Token Exchange</title>
                    <pubDate>Tue, 19 May 2026 00:00:00 GMT</pubDate>
@@ -1818,6 +1829,19 @@ As you open your APIs to AI agents, partners, and developer ecosystems, third-pa
 - [Auth for MCP Quickstart](https://auth0.com/ai/docs/mcp/get-started/call-your-apis-on-users-behalf)</description>
                    <guid>https://auth0.com/changelog#6SeJmK4wyY7sizFRsLJvvq</guid>
                </item><item>
+                   <title>Fix for Empty login_hint Parameter on External Identity Providers Requests</title>
+                   <pubDate>Wed, 06 May 2026 00:00:00 GMT</pubDate>
+                   <description>__What&amp;apos;s Changing:__
+
+We are fixing an issue where Auth0 was including an empty `login_hint` query parameter when redirecting users to external identity providers. Going forward, `login_hint` will only be included in the authorization request when a value is actually present.
+
+__Why This Matters:__ Some external OAuth providers strictly validate request parameters and reject authorization requests that contain empty parameter values. This caused authentication failures for customers whose upstream identity providers do not tolerate empty `login_hint` values — particularly in scenarios where customers do not control the external IdP and cannot modify its validation behavior.
+
+__Rollout Timing:__ This fix will be rolled out progressively over the next 1–2 weeks.
+
+__Action Required:__ No action is required from customers. If you previously implemented a workaround by [overriding connection parameters](https://auth0.com/docs/authenticate/identity-providers/pass-parameters-to-idps#update-the-connection-static-) to suppress the empty `login_hint`, you may optionally remove that override after confirming the fix is active in your environment.</description>
+                   <guid>https://auth0.com/changelog#20FMZ1MYg5HlOYzM1fwZux</guid>
+               </item><item>
                    <title>Resend Email Provider is now Generally Available</title>
                    <pubDate>Wed, 06 May 2026 00:00:00 GMT</pubDate>
                    <description>![Resend Email Provider](//images.ctfassets.net/kbkgmx9upatd/38WSnL4J8G0N29XEkycNUh/67a787ba40829ea953a838679b3afcd8/CleanShot_2026-05-07_at_10.07.31_2_2x.png)
@@ -1834,19 +1858,6 @@ Have questions or suggestions? Reach out to us in our community channel and we&a
 
 *This feature is available on all Auth0 plans.*</description>
                    <guid>https://auth0.com/changelog#6ebGxL02wewJCMS5nW2mNc</guid>
-               </item><item>
-                   <title>Fix for Empty login_hint Parameter on External Identity Providers Requests</title>
-                   <pubDate>Wed, 06 May 2026 00:00:00 GMT</pubDate>
-                   <description>__What&amp;apos;s Changing:__
-
-We are fixing an issue where Auth0 was including an empty `login_hint` query parameter when redirecting users to external identity providers. Going forward, `login_hint` will only be included in the authorization request when a value is actually present.
-
-__Why This Matters:__ Some external OAuth providers strictly validate request parameters and reject authorization requests that contain empty parameter values. This caused authentication failures for customers whose upstream identity providers do not tolerate empty `login_hint` values — particularly in scenarios where customers do not control the external IdP and cannot modify its validation behavior.
-
-__Rollout Timing:__ This fix will be rolled out progressively over the next 1–2 weeks.
-
-__Action Required:__ No action is required from customers. If you previously implemented a workaround by [overriding connection parameters](https://auth0.com/docs/authenticate/identity-providers/pass-parameters-to-idps#update-the-connection-static-) to suppress the empty `login_hint`, you may optionally remove that override after confirming the fix is active in your environment.</description>
-                   <guid>https://auth0.com/changelog#20FMZ1MYg5HlOYzM1fwZux</guid>
                </item><item>
                    <title>&amp;quot;CMD+K&amp;quot; available now on Auth0 Dashboard</title>
                    <pubDate>Tue, 05 May 2026 00:00:00 GMT</pubDate>
