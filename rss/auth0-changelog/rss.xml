@@ -5,7 +5,7 @@
            <link>https://auth0.com/changelog/rss.xml</link>
            <description>Auth0 Changelog</description>
            <language>en-US</language>
-           <lastBuildDate>Tue, 22 Dec 2026 18:04:51 GMT</lastBuildDate>
+           <lastBuildDate>Tue, 22 Dec 2026 23:05:28 GMT</lastBuildDate>
            <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
            <image>
                <title>Auth0 Changelog</title>
@@ -39,6 +39,18 @@
 - Python: [MCP SDK](https://auth0.com/docs/quickstart/mcp/mcp-sdk-python) · [FastMCP](https://auth0.com/docs/quickstart/mcp/fastmcp-python)</description>
                    <guid>https://auth0.com/changelog#6tn84QMCqfj3WI4XO5DhmB</guid>
                </item><item>
+                   <title>Auth0 Security Agent now processes data in your tenant&amp;apos;s region</title>
+                   <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+                   <description>The chat service behind Security Agent and the AI models that generate its triage reports and recommendations now run in your tenant&amp;apos;s region. This applies to AWS tenants in the US, Europe, Australia and Japan. Previously, processing happened in the US for all tenants. Tenants in other regions, such as Canada and India, will continue to be processed in the US. Nothing changes in how you set up or use the agent.
+
+Regional processing applies to AWS public and private cloud tenants. Azure private cloud tenants are not covered yet. This feature is in Early Access. Supported regions depend on the AI model availability, and may change with model upgrades.
+
+![Regional Data Processing](//images.ctfassets.net/kbkgmx9upatd/2wj66ofSdqbHgSLg2xvdx5/d452594f2ed5297de7d257c35405b7e3/Regional_Data_Processing.png)
+
+Learn More: [Documentation](https://auth0.com/docs/secure/security-agent &amp;quot;Auth0 Security Agent - Auth0 Docs&amp;quot;)
+</description>
+                   <guid>https://auth0.com/changelog#4XMxVxjWtbqRC6gL0YbIif</guid>
+               </item><item>
                    <title>Experiment Center events are now available in Log Streams</title>
                    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
                    <description>Identity Conversion Suite customers can now send Experiment Center events to any Log Streams destination, including Datadog, Splunk, Sumo Logic, and custom webhooks. Create a log stream the usual way and filter it on the **Experiment Center - Notification** category. You get one event, `experiment_authentication_flow_recorded`, each time a login, signup, MFA enrollment, MFA challenge, passkey enrollment, or password reset flow in an experiment reaches an outcome (succeeded, abandoned, declined, or failed). It includes timing, the authentication method or MFA factor, and the experiment and variation the flow belonged to.
@@ -60,18 +72,6 @@ You can now search languages, filter them by __All__, __Enabled__, or __right-to
 
 Learn more in [Customize Universal Login text elements](https://auth0.com/docs/customize/login-pages/universal-login/customize-text-elements).</description>
                    <guid>https://auth0.com/changelog#2XgzKzcLxW4z2CqKl0wFOP</guid>
-               </item><item>
-                   <title>Auth0 Security Agent now processes data in your tenant&amp;apos;s region</title>
-                   <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
-                   <description>The chat service behind Security Agent and the AI models that generate its triage reports and recommendations now run in your tenant&amp;apos;s region. This applies to AWS tenants in the US, Europe, Australia and Japan. Previously, processing happened in the US for all tenants. Tenants in other regions, such as Canada and India, will continue to be processed in the US. Nothing changes in how you set up or use the agent.
-
-Regional processing applies to AWS public and private cloud tenants. Azure private cloud tenants are not covered yet. This feature is in Early Access. Supported regions depend on the AI model availability, and may change with model upgrades.
-
-![Regional Data Processing](//images.ctfassets.net/kbkgmx9upatd/2wj66ofSdqbHgSLg2xvdx5/d452594f2ed5297de7d257c35405b7e3/Regional_Data_Processing.png)
-
-Learn More: [Documentation](https://auth0.com/docs/secure/security-agent &amp;quot;Auth0 Security Agent - Auth0 Docs&amp;quot;)
-</description>
-                   <guid>https://auth0.com/changelog#4XMxVxjWtbqRC6gL0YbIif</guid>
                </item><item>
                    <title>Workload Federation now available in Early Access</title>
                    <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
